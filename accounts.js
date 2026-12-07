@@ -7,8 +7,8 @@ let register=false,busy=false,admin=false,lastTouch=0;
 const ref=u=>doc(db,'users',u.uid);
 function lock(message){el('scanner').hidden=true;el('admin').hidden=true;el('status').textContent=message;window.stopIDScan?.();}
 function mode(v){register=v;el('profile').hidden=!v;el('name').required=v;el('business').required=v;el('submitAccount').textContent=v?'Register and start scanning':'Sign in';el('toggleAccount').textContent=v?'Already registered? Sign in':'Create account';}
-const WEEK=7*24*60*60*1000;
-function cached(u){try{const v=JSON.parse(localStorage.getItem('idverify-auth-'+u.uid));return v&&Date.now()>=v.at&&Date.now()-v.at<WEEK?v:null}catch{return null}}
+const AUTH_PERIOD=30*24*60*60*1000;
+function cached(u){try{const v=JSON.parse(localStorage.getItem('idverify-auth-'+u.uid));return v&&Date.now()>=v.at&&Date.now()-v.at<AUTH_PERIOD?v:null}catch{return null}}
 function save(u,d){try{localStorage.setItem('idverify-auth-'+u.uid,JSON.stringify({at:Date.now(),name:d.name}))}catch{}}
 function forget(u){try{localStorage.removeItem('idverify-auth-'+u.uid)}catch{}}
 function unlockCached(v){el('scanner').hidden=false;el('login').hidden=true;el('status').textContent='Signed in: '+v.name;return true}
